@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberSafe GH empowers students in Ghana with practical cybersecurity and digital safety education.">
+  <title>CyberSafe GH | Learn. Protect. Empower.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f8fc;
+      color: #172b4d;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #071b36;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #46d6e8;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #071b36, #124c79);
+      color: white;
+      text-align: center;
+      padding: 85px 7%;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 7vw, 52px);
+      margin-bottom: 18px;
+    }
+
+    .hero span {
+      color: #46d6e8;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #dbeaf5;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #46d6e8;
+      color: #071b36;
+      padding: 12px 24px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 55px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      color: #0b3157;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      color: #087b9b;
+      margin-bottom: 10px;
+    }
+
+    .quiz {
+      background: #e5f3f8;
+      text-align: center;
+    }
+
+    #feedback {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #071b36;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CyberSafe GH</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#learn">Learn</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <h1>Learn. <span>Protect.</span> Empower.</h1>
+    <p>
+      Building a safer digital future through cybersecurity
+      education, awareness and practical learning for students in Ghana.
+    </p>
+    <a href="#learn" class="btn">Start Learning</a>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">About CyberSafe GH</h2>
+    <p class="intro">
+      CyberSafe GH is a student-led cybersecurity education
+      initiative in Ghana. We aim to help young people understand
+      digital safety, responsible internet use and the importance
+      of protecting personal information.
+    </p>
+  </section>
+
+  <section id="learn">
+    <h2 class="section-title">Explore Digital Safety</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Online Safety</h3>
+        <p>Learn how to make safer decisions when using the internet.</p>
+      </article>
+
+      <article class="card">
+        <h3>Digital Privacy</h3>
+        <p>Understand why personal information deserves protection.</p>
+      </article>
+
+      <article class="card">
+        <h3>Cybersecurity Basics</h3>
+        <p>Discover fundamental concepts that help protect digital systems.</p>
+      </article>
+
+      <article class="card">
+        <h3>Digital Responsibility</h3>
+        <p>Explore respectful and responsible participation online.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <h2 class="section-title">Test Your Knowledge</h2>
+    <p>Why should you keep your passwords private?</p>
+    <br>
+    <button class="btn" onclick="answer(true)">
+      To protect my accounts
+    </button>
+    <button class="btn" onclick="answer(false)">
+      To share them with everyone
+    </button>
+    <p id="feedback" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>CyberSafe GH | Learn. Protect. Empower.</p>
+  <p>Student-led cybersecurity education initiative in Ghana.</p>
+  <p>© 2026 CyberSafe GH</p>
+</footer>
+
+<script>
+  function answer(correct) {
+    const feedback = document.getElementById("feedback");
+
+    if (correct) {
+      feedback.textContent = "Correct! Keeping passwords private helps protect your accounts.";
+      feedback.style.color = "green";
+    } else {
+      feedback.textContent = "Not quite. Passwords should remain private.";
+      feedback.style.color = "red";
+    }
+  }
+</script>
+
+</body>
+</html>
