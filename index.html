@@ -4,8 +4,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CyberSafe GH empowers students in Ghana with practical cybersecurity and digital safety education.">
-  <title>CyberSafe GH | Learn. Protect. Empower.</title>
+  <meta name="description" content="CyberSafe Ghana provides accessible cybersecurity awareness and digital safety education for students across Ghana.">
+  <meta name="theme-color" content="#071b36">
+  <title>CyberSafe Ghana | Learn. Protect. Empower.</title>
+
   <style>
     * {
       margin: 0;
@@ -13,22 +15,24 @@
       box-sizing: border-box;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: Arial, sans-serif;
       background: #f4f8fc;
       color: #172b4d;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     header {
       background: #071b36;
       color: white;
-      padding: 22px 7%;
+      padding: 18px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 15px;
     }
 
     .logo {
@@ -37,32 +41,38 @@
       color: #46d6e8;
     }
 
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
     nav a {
       color: white;
       text-decoration: none;
-      margin-left: 15px;
       font-size: 14px;
     }
+
+    nav a:hover { color: #46d6e8; }
 
     .hero {
       background: linear-gradient(135deg, #071b36, #124c79);
       color: white;
       text-align: center;
-      padding: 85px 7%;
+      padding: 90px 7%;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 7vw, 52px);
+      font-size: clamp(32px, 7vw, 55px);
       margin-bottom: 18px;
+      line-height: 1.2;
     }
 
-    .hero span {
-      color: #46d6e8;
-    }
+    .hero span { color: #46d6e8; }
 
     .hero p {
-      max-width: 650px;
-      margin: 0 auto 25px;
+      max-width: 680px;
+      margin: 0 auto 28px;
       color: #dbeaf5;
     }
 
@@ -70,32 +80,36 @@
       display: inline-block;
       background: #46d6e8;
       color: #071b36;
-      padding: 12px 24px;
+      padding: 12px 23px;
       border-radius: 7px;
       text-decoration: none;
       font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 5px;
     }
 
-    section {
-      padding: 55px 7%;
-    }
+    .btn:hover { background: #a1eff6; }
+
+    section { padding: 60px 7%; }
 
     .section-title {
       text-align: center;
       margin-bottom: 30px;
-      font-size: 28px;
+      font-size: 29px;
       color: #0b3157;
     }
 
     .intro {
-      max-width: 760px;
+      max-width: 780px;
       margin: auto;
       text-align: center;
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 20px;
     }
 
@@ -108,7 +122,37 @@
 
     .card h3 {
       color: #087b9b;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card p { margin-bottom: 12px; }
+
+    .card a {
+      color: #087b9b;
+      font-weight: bold;
+    }
+
+    .audience {
+      background: #eaf3fa;
+    }
+
+    .lesson {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px auto;
+      max-width: 850px;
+      border-left: 4px solid #46d6e8;
+    }
+
+    .lesson h3 {
+      color: #087b9b;
+      margin-bottom: 8px;
+    }
+
+    .lesson ul {
+      padding-left: 22px;
+      margin-top: 10px;
     }
 
     .quiz {
@@ -116,53 +160,101 @@
       text-align: center;
     }
 
+    .quiz-box {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .quiz-box button { margin: 8px 4px; }
+
     #feedback {
       margin-top: 15px;
       font-weight: bold;
+      min-height: 28px;
+    }
+
+    .impact-note {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    .contact {
+      background: #eaf3fa;
+      text-align: center;
     }
 
     footer {
       background: #071b36;
       color: white;
       text-align: center;
-      padding: 25px;
+      padding: 30px 7%;
       font-size: 14px;
+    }
+
+    footer p { margin: 5px; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #087b9b;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      header { justify-content: center; text-align: center; }
+      nav { justify-content: center; }
+      .hero { padding: 65px 6%; }
+      section { padding: 45px 6%; }
     }
   </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">CyberSafe GH</div>
-  <nav>
+  <div class="logo">CyberSafe Ghana</div>
+
+  <nav aria-label="Main navigation">
     <a href="#about">About</a>
     <a href="#learn">Learn</a>
+    <a href="#resources">Resources</a>
     <a href="#quiz">Quiz</a>
+    <a href="#impact">Impact</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
-  <div class="hero">
+
+  <section class="hero">
     <h1>Learn. <span>Protect.</span> Empower.</h1>
     <p>
-      Building a safer digital future through cybersecurity
-      education, awareness and practical learning for students in Ghana.
+      Building a safer digital future through accessible cybersecurity
+      education, awareness and practical learning for students across Ghana.
     </p>
     <a href="#learn" class="btn">Start Learning</a>
-  </div>
+    <a href="#resources" class="btn">Explore Resources</a>
+  </section>
 
   <section id="about">
-    <h2 class="section-title">About CyberSafe GH</h2>
+    <h2 class="section-title">About CyberSafe Ghana</h2>
     <p class="intro">
-      CyberSafe GH is a student-led cybersecurity education
-      initiative in Ghana. We aim to help young people understand
-      digital safety, responsible internet use and the importance
-      of protecting personal information.
+      CyberSafe Ghana is a student-led cybersecurity education initiative
+      in Ghana. Our mission is to help young people understand digital
+      safety, responsible internet use and the importance of protecting
+      personal information. We aim to reach JHS, SHS and university
+      students through online learning and educational outreach.
     </p>
   </section>
 
   <section id="learn">
     <h2 class="section-title">Explore Digital Safety</h2>
+
     <div class="cards">
       <article class="card">
         <h3>Online Safety</h3>
@@ -171,12 +263,12 @@
 
       <article class="card">
         <h3>Digital Privacy</h3>
-        <p>Understand why personal information deserves protection.</p>
+        <p>Understand why your personal information deserves protection.</p>
       </article>
 
       <article class="card">
         <h3>Cybersecurity Basics</h3>
-        <p>Discover fundamental concepts that help protect digital systems.</p>
+        <p>Discover basic concepts that help protect digital accounts and systems.</p>
       </article>
 
       <article class="card">
@@ -186,39 +278,230 @@
     </div>
   </section>
 
+  <section class="audience" id="resources">
+    <h2 class="section-title">Learning Resources</h2>
+    <p class="intro">
+      Our educational programme is designed for different stages
+      of learning. Choose the level that suits you.
+    </p>
+
+    <div class="cards" style="margin-top:30px;">
+
+      <article class="card">
+        <h3>JHS Students</h3>
+        <p><strong>Theme:</strong> Staying Safe Online</p>
+        <ul>
+          <li>Safe internet habits</li>
+          <li>Cyberbullying awareness</li>
+          <li>Protecting personal information</li>
+          <li>Recognizing suspicious messages</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>SHS Students</h3>
+        <p><strong>Theme:</strong> Becoming Cyber-Aware</p>
+        <ul>
+          <li>Phishing and online scams</li>
+          <li>Password protection</li>
+          <li>Digital footprints</li>
+          <li>Social media privacy</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>University Students</h3>
+        <p><strong>Theme:</strong> Responsible Digital Citizenship</p>
+        <ul>
+          <li>Cybersecurity fundamentals</li>
+          <li>Data protection</li>
+          <li>Responsible AI use</li>
+          <li>Cybersecurity career awareness</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Stay Safe Online</h2>
+
+    <div class="lesson">
+      <h3>1. Protect your passwords</h3>
+      <p>Use unique passwords and never share your passwords or verification codes.</p>
+    </div>
+
+    <div class="lesson">
+      <h3>2. Think before clicking</h3>
+      <p>Be cautious of unexpected links, suspicious messages and unrealistic offers.</p>
+    </div>
+
+    <div class="lesson">
+      <h3>3. Protect your privacy</h3>
+      <p>Think carefully before sharing your address, phone number or other private details.</p>
+    </div>
+
+    <div class="lesson">
+      <h3>4. Ask for help</h3>
+      <p>If something online makes you uncomfortable, speak to a trusted adult or appropriate school authority.</p>
+    </div>
+  </section>
+
   <section class="quiz" id="quiz">
     <h2 class="section-title">Test Your Knowledge</h2>
-    <p>Why should you keep your passwords private?</p>
-    <br>
-    <button class="btn" onclick="answer(true)">
-      To protect my accounts
-    </button>
-    <button class="btn" onclick="answer(false)">
-      To share them with everyone
-    </button>
-    <p id="feedback" aria-live="polite"></p>
+
+    <div class="quiz-box">
+      <p id="question">Why should you keep your passwords private?</p>
+
+      <div id="options">
+        <button class="btn" onclick="answer(0)">To protect my accounts</button>
+        <button class="btn" onclick="answer(1)">To share them with everyone</button>
+      </div>
+
+      <p id="feedback" aria-live="polite"></p>
+      <button class="btn" id="next" onclick="nextQuestion()" hidden>
+        Next Question
+      </button>
+    </div>
   </section>
+
+  <section id="impact">
+    <h2 class="section-title">Our Impact</h2>
+    <div class="impact-note">
+      <h3>Building a safer digital community</h3>
+      <p>
+        CyberSafe Ghana is developing educational resources and
+        planning school outreach activities for students across Ghana.
+      </p>
+      <p>
+        As activities take place, we will document participating
+        schools, verified attendance, student feedback and learning
+        outcomes.
+      </p>
+      <p><strong>Our commitment:</strong> Honest reporting, responsible education and meaningful community service.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Connect With CyberSafe Ghana</h2>
+    <p class="intro">
+      Are you a teacher, school representative or student interested
+      in digital safety education? We welcome opportunities for
+      responsible educational collaboration.
+    </p>
+    <p style="margin-top:18px;">
+      Learn more through our website and educational resources.
+    </p>
+  </section>
+
 </main>
 
 <footer>
-  <p>CyberSafe GH | Learn. Protect. Empower.</p>
+  <p><strong>CyberSafe Ghana</strong></p>
+  <p>Learn. Protect. Empower.</p>
   <p>Student-led cybersecurity education initiative in Ghana.</p>
-  <p>© 2026 CyberSafe GH</p>
+  <p>© 2026 CyberSafe Ghana</p>
 </footer>
 
 <script>
-  function answer(correct) {
+  const questions = [
+    {
+      question: "Why should you keep your passwords private?",
+      options: ["To protect my accounts", "To share them with everyone"],
+      correct: 0,
+      explanation: "Correct! Keeping passwords private helps protect your accounts."
+    },
+    {
+      question: "What should you do with an unexpected suspicious link?",
+      options: ["Click immediately", "Avoid clicking and verify the message"],
+      correct: 1,
+      explanation: "Good! Verify unexpected messages before taking action."
+    },
+    {
+      question: "Should you share a verification code with a stranger?",
+      options: ["Yes", "No"],
+      correct: 1,
+      explanation: "Correct! Verification codes should remain private."
+    },
+    {
+      question: "What is a digital footprint?",
+      options: [
+        "Traces of your online activities",
+        "A type of computer keyboard"
+      ],
+      correct: 0,
+      explanation: "Exactly! Online activities can leave digital traces."
+    },
+    {
+      question: "Who can help when something online feels unsafe?",
+      options: [
+        "A trusted adult or appropriate school authority",
+        "An unknown stranger online"
+      ],
+      correct: 0,
+      explanation: "Correct! Ask a trusted person for help."
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answered = false;
+
+  function showQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent = q.question;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.className = "btn";
+      button.textContent = option;
+      button.onclick = () => answer(index);
+      options.appendChild(button);
+    });
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next").hidden = true;
+    answered = false;
+  }
+
+  function answer(choice) {
+    if (answered) return;
+
+    answered = true;
+    const q = questions[currentQuestion];
     const feedback = document.getElementById("feedback");
 
-    if (correct) {
-      feedback.textContent = "Correct! Keeping passwords private helps protect your accounts.";
+    if (choice === q.correct) {
+      feedback.textContent = "Correct! " + q.explanation;
       feedback.style.color = "green";
     } else {
-      feedback.textContent = "Not quite. Passwords should remain private.";
-      feedback.style.color = "red";
+      feedback.textContent = "Not quite. " + q.explanation;
+      feedback.style.color = "#b42318";
     }
+
+    document.getElementById("next").hidden = false;
+    document.getElementById("next").textContent =
+      currentQuestion === questions.length - 1
+        ? "Restart Quiz"
+        : "Next Question";
   }
+
+  function nextQuestion() {
+    currentQuestion++;
+
+    if (currentQuestion >= questions.length) {
+      currentQuestion = 0;
+    }
+
+    showQuestion();
+  }
+
+  showQuestion();
 </script>
 
 </body>
 </html>
+
