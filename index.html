@@ -2,959 +2,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CyberSafe Ghana is a student-led initiative promoting cybersecurity awareness and digital safety education among students in Ghana.">
-  <meta name="theme-color" content="#071b36">
-  <title>CyberSafe Ghana | Learn. Protect. Empower.</title>
-
-  <style>
-    :root {
-      --navy: #071b36;
-      --navy-light: #102c50;
-      --cyan: #35d5e8;
-      --cyan-dark: #0aa9c2;
-      --white: #ffffff;
-      --light: #f3f8fc;
-      --text: #26384d;
-      --muted: #65768a;
-      --border: #e1eaf2;
-      --radius: 18px;
-      --shadow: 0 12px 35px rgba(7, 27, 54, 0.09);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--white);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    header {
-      background: var(--navy);
-      color: white;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 3px 15px rgba(0,0,0,.12);
-    }
-
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: -.5px;
-    }
-
-    .brand span {
-      color: var(--cyan);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #e7f2ff;
-      font-size: .9rem;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 1px solid #49617c;
-      background: transparent;
-      color: white;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(53,213,232,.17), transparent 28%),
-        linear-gradient(135deg, #071b36, #102e52);
-      color: white;
-      padding: 105px 0 110px;
-      overflow: hidden;
-    }
-
-    .hero-content {
-      max-width: 760px;
-    }
-
-    .eyebrow {
-      color: var(--cyan);
-      font-size: .82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 17px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.6rem, 7vw, 4.8rem);
-      line-height: 1.08;
-      margin-bottom: 22px;
-      letter-spacing: -2px;
-    }
-
-    .hero h1 span {
-      color: var(--cyan);
-    }
-
-    .hero p {
-      color: #d4e2f1;
-      max-width: 650px;
-      font-size: 1.08rem;
-      margin-bottom: 30px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 23px;
-      border-radius: 9px;
-      font-weight: 700;
-      transition: transform .2s, background .2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--cyan);
-      color: var(--navy);
-    }
-
-    .btn-outline {
-      border: 1px solid #8ba6c1;
-      color: white;
-    }
-
-    section {
-      padding: 82px 0;
-      scroll-margin-top: 76px;
-    }
-
-    .section-heading {
-      max-width: 680px;
-      margin-bottom: 38px;
-    }
-
-    .section-heading .eyebrow {
-      color: var(--cyan-dark);
-      margin-bottom: 8px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      line-height: 1.2;
-      margin-bottom: 14px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 35px;
-      align-items: start;
-    }
-
-    .about-copy p {
-      margin-bottom: 17px;
-    }
-
-    .founder-card {
-      background: var(--navy);
-      color: white;
-      padding: 30px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .founder-card .initial {
-      width: 60px;
-      height: 60px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--cyan);
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 1.25rem;
-      margin-bottom: 20px;
-    }
-
-    .founder-card h3 {
-      color: var(--cyan);
-      font-size: .85rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 7px;
-    }
-
-    .founder-card p {
-      color: #e0eaf5;
-      margin-bottom: 7px;
-    }
-
-    .light-section {
-      background: var(--light);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .info-card {
-      background: white;
-      padding: 27px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 5px 20px rgba(7,27,54,.04);
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .info-card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow);
-    }
-
-    .card-icon {
-      width: 49px;
-      height: 49px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: #e4faff;
-      color: var(--navy);
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-    }
-
-    .info-card h3 {
-      color: var(--navy);
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
-    .safety-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
-
-    .safety-item {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 20px;
-    }
-
-    .safety-item h3 {
-      color: var(--navy);
-      margin-bottom: 7px;
-    }
-
-    .safety-item p {
-      color: var(--muted);
-      font-size: .94rem;
-    }
-
-    .quiz-box {
-      max-width: 760px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .quiz-progress {
-      color: var(--cyan-dark);
-      font-size: .85rem;
-      font-weight: 700;
-      margin-bottom: 15px;
-    }
-
-    .quiz-box h3 {
-      color: var(--navy);
-      margin-bottom: 20px;
-      font-size: 1.2rem;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 11px;
-    }
-
-    .quiz-option {
-      text-align: left;
-      padding: 14px 16px;
-      background: var(--light);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background .2s, border .2s;
-    }
-
-    .quiz-option:hover:not(:disabled) {
-      background: #e5faff;
-      border-color: var(--cyan-dark);
-    }
-
-    .quiz-option:disabled {
-      cursor: default;
-      opacity: .85;
-    }
-
-    .quiz-feedback {
-      margin-top: 17px;
-      font-weight: 700;
-      min-height: 28px;
-    }
-
-    .quiz-next {
-      display: none;
-      margin-top: 18px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .impact-panel {
-      background: var(--navy);
-      color: white;
-      padding: 38px;
-      border-radius: var(--radius);
-    }
-
-    .impact-panel h3 {
-      color: var(--cyan);
-      margin-bottom: 13px;
-      font-size: 1.4rem;
-    }
-
-    .impact-panel p {
-      color: #dce8f5;
-      max-width: 800px;
-    }
-
-    .contact-section {
-      background: var(--navy);
-      color: white;
-    }
-
-    .contact-section .section-heading h2 {
-      color: white;
-    }
-
-    .contact-section .section-heading p {
-      color: #d4e2f1;
-    }
-
-    .contact-card {
-      max-width: 680px;
-      border: 1px solid #395574;
-      border-radius: var(--radius);
-      padding: 30px;
-      background: #102c50;
-    }
-
-    .contact-card h3 {
-      color: var(--cyan);
-      margin-bottom: 12px;
-    }
-
-    .contact-card p {
-      color: #dce8f5;
-      margin-bottom: 12px;
-    }
-
-    .contact-card a {
-      color: var(--cyan);
-      overflow-wrap: anywhere;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    footer {
-      background: #041326;
-      color: #b9c9da;
-      padding: 25px 0;
-      text-align: center;
-      font-size: .88rem;
-    }
-
-    footer span {
-      color: var(--cyan);
-    }
-
-    @media (max-width: 800px) {
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--navy);
-        padding: 20px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        border-top: 1px solid #29425f;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .about-grid,
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 80px 0;
-      }
-    }
-
-    @media (max-width: 560px) {
-      section {
-        padding: 65px 0;
-      }
-
-      .safety-list {
-        grid-template-columns: 1fr;
-      }
-
-      .quiz-box,
-      .impact-panel,
-      .contact-card {
-        padding: 23px;
-      }
-
-      .hero h1 {
-        letter-spacing: -1px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CyberSafe Ghana promotes cybersecurity awareness and digital safety education for students and teachers across Ghana.">
+<meta name="theme-color" content="#071b36">
+<title>CyberSafe Ghana | Learn. Protect. Empower.</title>
+
+<style>
+:root {
+  --navy:#071b36;
+  --navy2:#102c50;
+  --cyan:#35d5e8;
+  --light:#f3f8fc;
+  --text:#26384d;
+  --muted:#65768a;
+  --white:#fff;
+  --border:#dfe9f2;
+}
+* {box-sizing:border-box;scroll-behavior:smooth}
+body {margin:0;font-family:Arial,sans-serif;color:var(--text);line-height:1.7}
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
+.container {width:min(1120px,90%);margin:auto}
+
+header {
+  background:var(--navy);color:white;position:sticky;top:0;
+  z-index:1000;box-shadow:0 3px 15px #0002
+}
+nav {
+  min-height:75px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px
+}
+.brand {font-size:1.3rem;font-weight:800}
+.brand span {color:var(--cyan)}
+.nav-links {display:flex;gap:20px;list-style:none;padding:0}
+.nav-links a {font-size:.9rem;color:#e4effa}
+.nav-links a:hover {color:var(--cyan)}
+.menu-toggle {
+  display:none;background:transparent;color:white;
+  border:1px solid #60758d;padding:8px 12px;border-radius:8px
+}
+
+.hero {
+  background:radial-gradient(circle at 85% 20%,#35d5e833,transparent 30%),
+  linear-gradient(135deg,var(--navy),var(--navy2));
+  color:white;padding:100px 0
+}
+.hero-content {max-width:780px}
+.eyebrow {
+  color:#0aa9c2;font-size:.82rem;font-weight:bold;
+  text-transform:uppercase;letter-spacing:2px
+}
+.hero .eyebrow {color:var(--cyan)}
+.hero h1 {font-size:clamp(2.7rem,7vw,5rem);line-height:1.08;margin:18px 0}
+.hero h1 span {color:var(--cyan)}
+.hero p {font-size:1.08rem;color:#d4e2f1;max-width:650px}
+.btn {
+  display:inline-block;padding:12px 21px;border-radius:8px;
+  font-weight:bold;margin:10px 8px 0 0
+}
+.btn-primary {background:var(--cyan);color:var(--navy)}
+.btn-outline {border:1px solid #a8bfd5;color:white}
+section {padding:78px 0;scroll-margin-top:80px}
+.light {background:var(--light)}
+.heading {max-width:720px;margin-bottom:35px}
+.heading h2 {color:var(--navy);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.2}
+.heading p {color:var(--muted)}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card {
+  background:white;border:1px solid var(--border);border-radius:16px;
+  padding:25px;box-shadow:0 5px 20px #071b3608
+}
+.card h3 {color:var(--navy);margin-top:8px}
+.card p {color:var(--muted)}
+.icon {font-size:1.8rem}
+.about-grid {display:grid;grid-template-columns:1.2fr .8fr;gap:35px}
+.founder {
+  background:var(--navy);color:white;padding:28px;border-radius:18px
+}
+.founder-photo {
+  display:block;width:150px;height:175px;object-fit:cover;
+  object-position:center 35%;border-radius:14px;
+  border:3px solid var(--cyan);margin-bottom:18px
+}
+.founder h3 {color:var(--cyan);font-size:.9rem;text-transform:uppercase}
+.founder p {color:#dce8f5}
+
+.course-intro {
+  background:var(--navy);color:white;padding:30px;border-radius:18px;
+  margin-bottom:28px
+}
+.course-intro h3 {font-size:1.6rem;color:var(--cyan);margin-top:0}
+.course-intro p {color:#dce8f5}
+.course-tag {
+  display:inline-block;background:#35d5e822;color:var(--cyan);
+  border:1px solid #35d5e855;border-radius:30px;
+  padding:5px 12px;font-size:.78rem;font-weight:bold
+}
+.module {
+  background:white;border:1px solid var(--border);
+  border-radius:13px;margin:13px 0;overflow:hidden
+}
+.module summary {
+  padding:19px 22px;font-weight:bold;color:var(--navy);
+  cursor:pointer;list-style:none
+}
+.module summary::-webkit-details-marker {display:none}
+.module summary:after {content:"＋";float:right;color:#0aa9c2}
+.module[open] summary:after {content:"−"}
+.module-content {padding:0 22px 22px;color:var(--text)}
+.module-content h4 {color:var(--navy);margin-bottom:5px}
+.module-content li {margin:7px 0}
+.tip {
+  background:#e8faff;border-left:4px solid var(--cyan-dark);
+  padding:13px 16px;border-radius:5px;margin:15px 0
+}
+.activity {
+  background:var(--light);padding:17px;border-radius:10px;margin-top:15px
+}
+.activity strong {color:var(--navy)}
+.quiz-box {
+  background:white;border:1px solid var(--border);
+  padding:27px;border-radius:16px;max-width:760px;
+  box-shadow:0 8px 25px #071b360d
+}
+.quiz-box h3 {color:var(--navy)}
+.quiz-options {display:grid;gap:10px}
+.quiz-option {
+  padding:13px;text-align:left;background:var(--light);
+  border:1px solid var(--border);border-radius:8px;color:var(--text)
+}
+.quiz-option:hover:not(:disabled) {border-color:#0aa9c2;background:#e8faff}
+.quiz-option:disabled {cursor:default;opacity:.9}
+.feedback {font-weight:bold;min-height:28px;margin-top:15px}
+.hidden {display:none}
+.progress-track {height:9px;background:#e5edf4;border-radius:20px;overflow:hidden}
+.progress-fill {height:100%;width:0;background:#0aa9c2;transition:width .3s}
+.progress-label {font-size:.85rem;color:var(--muted);margin:8px 0 18px}
+.contact {
+  background:var(--navy);color:white
+}
+.contact .heading h2 {color:white}
+.contact .heading p {color:#dce8f5}
+.contact-card {
+  background:var(--navy2);border:1px solid #395574;
+  border-radius:15px;padding:25px;max-width:680px
+}
+.contact-card h3 {color:var(--cyan)}
+.contact-card a {color:var(--cyan);text-decoration:underline;overflow-wrap:anywhere}
+footer {background:#041326;color:#bdcada;text-align:center;padding:25px;font-size:.88rem}
+footer span {color:var(--cyan)}
+
+@media(max-width:800px) {
+  .menu-toggle {display:block}
+  .nav-links {
+    display:none;position:absolute;top:75px;left:0;right:0;
+    background:var(--navy);padding:20px 5%;
+    flex-direction:column;gap:15px
+  }
+  .nav-links.open {display:flex}
+  .grid,.about-grid {grid-template-columns:1fr}
+  .hero {padding:75px 0}
+}
+@media(max-width:560px) {
+  section {padding:60px 0}
+  .card,.quiz-box {padding:21px}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <nav class="navbar container" aria-label="Main navigation">
-      <a class="brand" href="#home">CyberSafe <span>Ghana</span></a>
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">CyberSafe <span>Ghana</span></a>
+    <button class="menu-toggle" id="menuToggle"
+      aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#students">Students</a></li>
+      <li><a href="#teachers">Teacher Training</a></li>
+      <li><a href="#assessment">Assessment</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="navLinks">
-        ☰ Menu
-      </button>
+<main>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#learning">Learning Hub</a></li>
-        <li><a href="#safety">Stay Safe</a></li>
-        <li><a href="#quiz">Quiz</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<!-- HOMEPAGE -->
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">A student-led digital safety initiative</div>
+    <h1>Learn. Protect. <span>Empower.</span></h1>
+    <p>
+      Building a safer digital future through practical cybersecurity
+      awareness and digital safety education for students and teachers
+      across Ghana.
+    </p>
+    <a href="#students" class="btn btn-primary">Explore Learning</a>
+    <a href="#teachers" class="btn btn-outline">Teacher Training Centre</a>
+  </div>
+</section>
 
-  <main>
-
-    <section class="hero" id="home">
-      <div class="container hero-content">
-        <div class="eyebrow">A student-led digital safety initiative</div>
-
-        <h1>Learn. Protect. <span>Empower.</span></h1>
-
-        <p>
-          Building a safer digital future through cybersecurity awareness
-          and practical digital safety education for students across Ghana.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#learning" class="btn btn-primary">Explore Learning Hub</a>
-          <a href="#about" class="btn btn-outline">Discover Our Mission</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Who we are</div>
-          <h2>Making digital safety accessible to every student.</h2>
-          <p>
-            Knowledge is one of the strongest tools for building a safer
-            online community.
-          </p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              CyberSafe Ghana is a student-led initiative focused on
-              improving cybersecurity awareness and responsible technology
-              use among students in Ghana.
-            </p>
-
-            <p>
-              We aim to make digital safety education understandable,
-              practical and accessible through online learning resources,
-              awareness campaigns and school-based educational activities.
-            </p>
-
-            <p>
-              Our vision is a generation of informed digital citizens
-              who can recognize online risks, protect their information
-              and use technology responsibly.
-            </p>
-          </div>
-
-          <div class="founder-card">
-            <div class="initial">PB</div>
-            <h3>Founder & Project Lead</h3>
-            <p><strong>Pius Akwasi Brempong</strong></p>
-            <p>
-              Leading the vision to make cybersecurity awareness
-              more accessible to students.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="light-section" id="learning">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Learning hub</div>
-          <h2>Digital safety education for every stage.</h2>
-          <p>
-            Learning activities are designed around the needs and
-            experiences of different student communities.
-          </p>
-        </div>
-
-        <div class="card-grid">
-          <article class="info-card">
-            <div class="card-icon">📘</div>
-            <h3>JHS Students</h3>
-            <p>
-              Learn about safe internet use, protecting personal
-              information, recognizing suspicious messages and
-              responsible online behaviour.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">🎓</div>
-            <h3>SHS Students</h3>
-            <p>
-              Explore phishing awareness, account security, digital
-              footprints, social media privacy and responsible AI use.
-            </p>
-          </article>
-
-          <article class="info-card">
-            <div class="card-icon">💻</div>
-            <h3>University Students</h3>
-            <p>
-              Build awareness of cybersecurity fundamentals, data
-              protection, digital ethics, social engineering and
-              responsible reporting.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="safety">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Stay safe online</div>
-          <h2>Small habits. Stronger digital protection.</h2>
-          <p>
-            Practical reminders that can help everyone make safer
-            decisions online.
-          </p>
-        </div>
-
-        <div class="safety-list">
-          <article class="safety-item">
-            <h3>01. Think before you click</h3>
-            <p>
-              Be cautious with unexpected links, attachments and
-              messages that create pressure to act quickly.
-            </p>
-          </article>
-
-          <article class="safety-item">
-            <h3>02. Protect your passwords</h3>
-            <p>
-              Use long, unique passwords and never share them with
-              people who should not have access to your accounts.
-            </p>
-          </article>
-
-          <article class="safety-item">
-            <h3>03. Protect your privacy</h3>
-            <p>
-              Be thoughtful about the personal information, photos
-              and location details you share online.
-            </p>
-          </article>
-
-          <article class="safety-item">
-            <h3>04. Be responsible with AI</h3>
-            <p>
-              Check information before trusting or sharing it.
-              Avoid entering private information into unfamiliar tools.
-            </p>
-          </article>
-
-          <article class="safety-item">
-            <h3>05. Treat others respectfully</h3>
-            <p>
-              Communicate responsibly, avoid cyberbullying and
-              report harmful online behaviour to a trusted person.
-            </p>
-          </article>
-
-          <article class="safety-item">
-            <h3>06. Ask for help</h3>
-            <p>
-              If something online makes you uncomfortable or seems
-              suspicious, seek help from a trusted adult or school
-              technology support person.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="light-section" id="quiz">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Test your knowledge</div>
-          <h2>CyberSafe knowledge check.</h2>
-          <p>
-            Answer five short questions to review some important
-            digital safety principles.
-          </p>
-        </div>
-
-        <div class="quiz-box">
-          <div class="quiz-progress" id="quizProgress">Question 1 of 5</div>
-          <h3 id="quizQuestion">Loading question...</h3>
-          <div class="quiz-options" id="quizOptions"></div>
-          <p class="quiz-feedback" id="quizFeedback"
-            aria-live="polite"></p>
-          <button class="btn btn-primary quiz-next"
-            id="quizNext" type="button">Next question</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="impact">
-      <div class="container">
-        <div class="impact-panel">
-          <h3>Our vision. Our responsibility.</h3>
-          <p>
-            CyberSafe Ghana aims to grow through educational resources,
-            school partnerships, online awareness and approved outreach
-            activities. We are committed to learning, listening to
-            students and measuring our progress honestly. Our goal is
-            to build meaningful impact, one learning experience at a time.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Get in touch</div>
-          <h2>Let's make digital spaces safer.</h2>
-          <p>
-            Schools, educators and interested collaborators can
-            contact CyberSafe Ghana by email.
-          </p>
-        </div>
-
-        <div class="contact-card">
-          <h3>Contact CyberSafe Ghana</h3>
-          <p>Founder & Project Lead: Pius Akwasi Brempong</p>
-          <p>
-            Email:
-            <a href="mailto:akwasipiusbrempong@gmail.com">
-              akwasipiusbrempong@gmail.com
-            </a>
-          </p>
-          <p>
-            We welcome thoughtful enquiries about digital safety
-            education and potential school collaborations.
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Who we are</div>
+      <h2>Digital safety knowledge for everyone.</h2>
       <p>
-        © <span id="year"></span> CyberSafe Ghana.
-        <span>Learn. Protect. Empower.</span>
+        CyberSafe Ghana is a student-led initiative focused on improving
+        cybersecurity awareness and responsible technology use.
       </p>
-      <p>Building awareness. Encouraging responsible digital citizenship.</p>
     </div>
-  </footer>
 
-  <script>
-    // Mobile navigation
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    <div class="about-grid">
+      <div>
+        <p>
+          We aim to make digital safety education practical and accessible
+          through online learning resources, awareness campaigns and
+          educational activities.
+        </p>
+        <p>
+          Our vision is a generation of informed digital citizens who
+          can recognise online risks, protect their information and
+          use technology responsibly.
+        </p>
+        <p>
+          We welcome opportunities to work with schools, educators
+          and communities on digital safety education.
+        </p>
+      </div>
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-      );
-    });
+      <div class="founder">
+        <img src="founder.png"
+          alt="Pius Akwasi Brempong, Founder of CyberSafe Ghana"
+          class="founder-photo">
+        <h3>Founder & Project Lead</h3>
+        <p><strong>Pius Akwasi Brempong</strong></p>
+        <p>Leading the vision to make cybersecurity awareness
+          more accessible to students and educators.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
+<!-- STUDENT LEARNING -->
+<section class="light" id="students">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Student Learning Hub</div>
+      <h2>Digital safety for the next generation.</h2>
+      <p>Learning pathways for students at different educational levels.</p>
+    </div>
 
-    // Automatic copyright year
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    <div class="grid">
+      <article class="card">
+        <div class="icon">📘</div>
+        <h3>JHS Students</h3>
+        <p>Safe internet use, personal information, suspicious messages
+          and respectful online behaviour.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🎓</div>
+        <h3>SHS Students</h3>
+        <p>Phishing awareness, account security, digital footprints,
+          social media privacy and responsible AI use.</p>
+      </article>
+      <article class="card">
+        <div class="icon">💻</div>
+        <h3>University Students</h3>
+        <p>Cybersecurity fundamentals, data protection, digital ethics,
+          social engineering awareness and responsible reporting.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    // Interactive five-question quiz
-    const questions = [
-      {
-        question: "You receive an unexpected message asking you to click a link urgently. What should you do?",
-        options: [
-          "Click immediately",
-          "Check the message carefully before taking action",
-          "Forward it to everyone"
-        ],
-        answer: 1,
-        explanation: "Correct! Unexpected urgent links should be treated carefully."
-      },
-      {
-        question: "Which password habit is safer?",
-        options: [
-          "Using the same password everywhere",
-          "Sharing passwords with friends",
-          "Using long, unique passwords"
-        ],
-        answer: 2,
-        explanation: "Correct! Unique passwords help protect separate accounts."
-      },
-      {
-        question: "What should you consider before posting personal information?",
-        options: [
-          "Who can see it and how it could be used",
-          "How quickly it can be posted",
-          "Whether it will get many likes"
-        ],
-        answer: 0,
-        explanation: "Correct! Think about privacy and your digital footprint."
-      },
-      {
-        question: "What should you do if you encounter harmful online behaviour?",
-        options: [
-          "Join in",
-          "Share it widely",
-          "Seek help and report it appropriately"
-        ],
-        answer: 2,
-        explanation: "Correct! Seek support from a trusted adult or appropriate school contact."
-      },
-      {
-        question: "What is a responsible way to use AI tools?",
-        options: [
-          "Believe every answer without checking",
-          "Check important information and protect private data",
-          "Share passwords with the AI tool"
-        ],
-        answer: 1,
-        explanation: "Correct! Verify information and avoid sharing sensitive details."
-      }
-    ];
+<!-- TEACHER TRAINING CENTRE -->
+<section id="teachers">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Professional learning</div>
+      <h2>Teacher Training Centre</h2>
+      <p>
+        Practical cybersecurity awareness for pre-tertiary teachers
+        in Ghana.
+      </p>
+    </div>
 
-    let currentQuestion = 0;
-    let score = 0;
-    let answered = false;
+    <div class="course-intro">
+      <span class="course-tag">PHASE ONE · CYBERSECURITY</span>
+      <h3>Cybersecurity Essentials for Pre-Tertiary Teachers</h3>
+      <p><strong>Protecting Yourself and Your Students Online</strong></p>
+      <p>
+        This self-paced learning programme introduces common cyber
+        threats, safer digital practices and ways teachers can help
+        protect student information.
+      </p>
+      <p>Course structure: seven learning modules and a final assessment.</p>
+    </div>
 
-    const questionElement = document.getElementById("quizQuestion");
-    const optionsElement = document.getElementById("quizOptions");
-    const feedbackElement = document.getElementById("quizFeedback");
-    const progressElement = document.getElementById("quizProgress");
-    const nextButton = document.getElementById("quizNext");
+    <div class="progress-track">
+      <div class="progress-fill" id="courseProgress"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">
+      Course modules completed: 0 of 7
+    </div>
 
-    function showQuestion() {
-      answered = false;
-      const item = questions[currentQuestion];
+    <!-- MODULE 1 -->
+    <details class="module">
+      <summary>Module 1 — Introduction to Cybersecurity</summary>
+      <div class="module-content">
+        <h4>What is cybersecurity?</h4>
+        <p>
+          Cybersecurity refers to the practices, technologies and
+          processes designed to protect digital information, networks
+          and systems from unauthorised access, use, disclosure,
+          disruption, modification or destruction.
+        </p>
+        <h4>Why does it matter to teachers?</h4>
+        <ul>
+          <li>Teachers use digital tools for communication and learning.</li>
+          <li>Schools handle personal and educational information.</li>
+          <li>Digital incidents can affect privacy and trust.</li>
+          <li>Safe habits help protect teachers and students.</li>
+        </ul>
+        <div class="activity">
+          <strong>Reflection activity</strong>
+          <p>Think about the digital tools you use in your teaching.
+            What information do those tools store?</p>
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-      progressElement.textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
-      questionElement.textContent = item.question;
-      feedbackElement.textContent = "";
-      nextButton.style.display = "none";
-      nextButton.textContent =
-        currentQuestion === questions.length - 1
-          ? "See my results"
-          : "Next question";
+    <!-- MODULE 2 -->
+    <details class="module">
+      <summary>Module 2 — Understanding Common Cyber Threats</summary>
+      <div class="module-content">
+        <p>Teachers may encounter several types of cyber threats.</p>
+        <h4>Malware</h4>
+        <p>Malicious software that can disrupt devices or compromise information.</p>
+        <h4>Phishing</h4>
+        <p>Deceptive messages designed to trick people into sharing information
+          or interacting with unsafe links.</p>
+        <h4>Ransomware</h4>
+        <p>A type of malware that can make files or systems unavailable
+          until demands are met.</p>
+        <h4>Social engineering</h4>
+        <p>Manipulation that attempts to persuade people to reveal information
+          or take unsafe actions.</p>
+        <h4>Cyberbullying and online harassment</h4>
+        <p>Harmful behaviour carried out through digital communication.</p>
+        <div class="activity">
+          <strong>Group activity — 10 minutes</strong>
+          <p>Discuss three cyber threats teachers may encounter.
+            Identify one safe prevention habit for each.</p>
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-      optionsElement.innerHTML = "";
+    <!-- MODULE 3 -->
+    <details class="module">
+      <summary>Module 3 — Recognising and Responding to Phishing</summary>
+      <div class="module-content">
+        <h4>What is phishing?</h4>
+        <p>
+          Phishing uses deceptive communication to make someone reveal
+          information, open an unsafe attachment or follow a suspicious link.
+        </p>
+        <h4>Warning signs</h4>
+        <ul>
+          <li>An unexpected request for sensitive information.</li>
+          <li>Pressure to act immediately.</li>
+          <li>An unfamiliar sender or unusual message.</li>
+          <li>Unexpected attachments or links.</li>
+          <li>Promises or threats that seem unrealistic.</li>
+        </ul>
+        <div class="tip">
+          <strong>Remember: Pause. Check. Ask.</strong>
+          Do not rush to respond. Verify requests through a separate,
+          trusted communication channel.
+        </div>
+        <h4>Case study</h4>
+        <p>
+          A teacher receives an email that appears to come from a colleague
+          asking for sensitive information.
+        </p>
+        <div class="activity">
+          <strong>Discuss:</strong>
+          <ol>
+            <li>What makes the request suspicious?</li>
+            <li>How can the teacher verify the sender?</li>
+            <li>What could happen if the information is shared?</li>
+            <li>Who should the teacher contact for help?</li>
+          </ol>
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-      item.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "quiz-option";
-        button.textContent = option;
-        button.addEventListener("click", () => selectAnswer(index));
-        optionsElement.appendChild(button);
-      });
-    }
+    <!-- MODULE 4 -->
+    <details class="module">
+      <summary>Module 4 — Protecting Student Data</summary>
+      <div class="module-content">
+        <h4>What is student data?</h4>
+        <p>
+          Student data may include names, ages, contact details,
+          attendance records, grades and other educational information.
+        </p>
+        <h4>Case study: A shared spreadsheet</h4>
+        <p>
+          A teacher keeps student names, ages, grades and parent contact
+          details in a spreadsheet. The laptop is left unattended during
+          a meeting, and another person accesses and shares the information
+          without permission.
+        </p>
+        <div class="activity">
+          <strong>Discussion questions</strong>
+          <ol>
+            <li>What confidentiality issues arise?</li>
+            <li>How could access to the spreadsheet be restricted?</li>
+            <li>What could be the consequences of unauthorised sharing?</li>
+            <li>What procedures could the school improve?</li>
+          </ol>
+        </div>
+        <h4>Safer practices</h4>
+        <ul>
+          <li>Lock devices when stepping away.</li>
+          <li>Restrict access to authorised people.</li>
+          <li>Share only information necessary for a legitimate purpose.</li>
+          <li>Follow school data-handling procedures.</li>
+          <li>Report suspected data incidents through the appropriate channel.</li>
+        </ul>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-    function selectAnswer(selected) {
-      if (answered) return;
-      answered = true;
+    <!-- MODULE 5 -->
+    <details class="module">
+      <summary>Module 5 — Cybersecurity Best Practices</summary>
+      <div class="module-content">
+        <h4>Protecting accounts and devices</h4>
+        <ul>
+          <li>Use long, unique passwords for important accounts.</li>
+          <li>Enable two-factor or multi-factor authentication where available.</li>
+          <li>Never share passwords or one-time verification codes.</li>
+          <li>Keep devices and applications updated.</li>
+          <li>Use trusted networks and services.</li>
+          <li>Back up important work using approved methods.</li>
+        </ul>
+        <h4>Protecting information when sharing</h4>
+        <ul>
+          <li>Check the recipient before sending information.</li>
+          <li>Use approved school communication channels.</li>
+          <li>Avoid sending sensitive records to unintended recipients.</li>
+          <li>Follow school policies and applicable data protection requirements.</li>
+        </ul>
+        <div class="tip">
+          Never share passwords or verification codes with someone
+          claiming to be technical support.
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-      const item = questions[currentQuestion];
-      const buttons = optionsElement.querySelectorAll("button");
+    <!-- MODULE 6 -->
+    <details class="module">
+      <summary>Module 6 — Practical Case Studies and Group Discussion</summary>
+      <div class="module-content">
+        <h4>Scenario A: An unexpected message</h4>
+        <p>
+          A teacher receives a message asking them to open an attachment
+          to review an urgent school document.
+        </p>
+        <p><strong>Discuss:</strong> What should the teacher check before
+          taking any action?</p>
 
-      buttons.forEach(button => button.disabled = true);
+        <h4>Scenario B: A school data incident</h4>
+        <p>
+          A school discovers that a student record was shared with
+          someone who was not authorised to receive it.
+        </p>
+        <p><strong>Discuss:</strong> Who should be informed, and what
+          school procedures should be followed?</p>
 
-      if (selected === item.answer) {
-        score++;
-        feedbackElement.textContent = "✓ " + item.explanation;
-        feedbackElement.style.color = "#087d51";
-      } else {
-        feedbackElement.textContent =
-          "Not quite. " + item.explanation;
-        feedbackElement.style.color = "#a34b26";
-      }
+        <h4>Scenario C: Improving school practices</h4>
+        <p>
+          A school wants to improve how staff protect student information.
+        </p>
+        <p><strong>Discuss:</strong> Suggest practical improvements to
+          staff awareness, access controls and reporting procedures.</p>
 
-      nextButton.style.display = "inline-block";
-    }
+        <div class="tip">
+          These scenarios are fictional learning exercises.
+          Do not use real student records or personal information
+          during group discussions.
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-    nextButton.addEventListener("click", () => {
-      currentQuestion++;
+    <!-- MODULE 7 -->
+    <details class="module">
+      <summary>Module 7 — Review and Personal Action Plan</summary>
+      <div class="module-content">
+        <h4>Key learning points</h4>
+        <ul>
+          <li>Recognise common cyber threats.</li>
+          <li>Pause and verify unexpected requests.</li>
+          <li>Protect accounts and devices.</li>
+          <li>Keep student information confidential.</li>
+          <li>Follow school policies and reporting procedures.</li>
+        </ul>
+        <div class="activity">
+          <strong>Personal action plan</strong>
+          <p>Identify three safe digital practices you will apply
+            in your personal and professional life.</p>
+        </div>
+        <button class="btn btn-primary complete-module">Mark module complete</button>
+      </div>
+    </details>
 
-      if (currentQuestion < questions.length) {
-        showQuestion();
-      } else {
-        showResults();
-      }
-    });
+  </div>
+</section>
 
-    function showResults() {
-      progressElement.textContent = "Quiz completed";
-      questionElement.textContent =
-        `You scored ${score} out of ${questions.length}!`;
+<!-- FINAL ASSESSMENT -->
+<section class="light" id="assessment">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Knowledge check</div>
+      <h2>Teacher Training — Final Assessment</h2>
+      <p>
+        Answer these five questions to review your understanding
+        of the course.
+      </p>
+    </div>
 
-      optionsElement.innerHTML = "";
+    <div class="quiz-box">
+      <div id="quizProgress" class="progress-label">Question 1 of 5</div>
+      <h3 id="quizQuestion">Loading question...</h3>
+      <div id="quizOptions" class="quiz-options"></div>
+      <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+      <button id="nextQuestion" class="btn btn-primary hidden" type="button">
+        Next question
+      </button>
+      <button id="restartQuiz" class="btn btn-outline hidden" type="button">
+        Try again
+      </button>
+    </div>
+    <p style="font-size:.85rem;color:#65768a;margin-top:15px">
+      This is a learning assessment, not an accredited professional
+      certification examination.
+    </p>
+  </div>
+</section>
 
-      feedbackElement.textContent =
-        score === questions.length
-          ? "Excellent work! Keep practising safe digital habits."
-          : "Good effort! Review the safety tips and try again.";
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's make digital spaces safer.</h2>
+      <p>
+        Schools, teachers and interested collaborators are welcome
+        to contact CyberSafe Ghana.
+      </p>
+    </div>
+    <div class="contact-card">
+      <h3>CyberSafe Ghana</h3>
+      <p>Founder & Project Lead: Pius Akwasi Brempong</p>
+      <p>Email:
+        <a href="mailto:akwasipiusbrempong@gmail.com">
+          akwasipiusbrempong@gmail.com
+        </a>
+      </p>
+      <p>Learn. Protect. Empower.</p>
+    </div>
+  </div>
+</section>
 
-      feedbackElement.style.color = "#087d51";
-      nextButton.textContent = "Try again";
-      nextButton.style.display = "inline-block";
+</main>
 
-      nextButton.onclick = () => {
-        currentQuestion = 0;
-        score = 0;
-        nextButton.onclick = null;
-        showQuestion();
-      };
-    }
+<footer>
+  <p>© <span id="year"></span> CyberSafe Ghana.
+    <span>Learn. Protect. Empower.</span></p>
+  <p>Building awareness. Encouraging responsible digital citizenship.</p>
+</footer>
 
-    showQuestion();
-  </script>
+<script>
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Course module completion
+const completeButtons = document.querySelectorAll(".complete-module");
+const progressFill = document.getElementById("courseProgress");
+const progressLabel = document.getElementById("progressLabel");
+const completedModules = new Set();
+
+completeButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    if (completedModules.has(index)) return;
+
+    completedModules.add(index);
+    button.textContent = "✓ Module completed";
+    button.disabled = true;
+    button.style.background = "#16845f";
+    button.style.color = "white";
+
+    const count = completedModules.size;
+    progressFill.style.width = (count / 7 * 100) + "%";
+    progressLabel.textContent =
+      `Course modules completed: ${count} of 7`;
+  });
+});
+
+// Final assessment
+const questions = [
+  {
+    q: "What is the main purpose of cybersecurity?",
+    options: [
+      "To protect digital information, systems and networks",
+      "To increase the number of social media followers",
+      "To make every online account public"
+    ],
+    answer: 0,
+    why: "Cybersecurity helps protect digital information, systems and networks."
+  },
+  {
+    q: "A teacher receives an unexpected email requesting sensitive information. What is the safest response?",
+    options: [
+      "Send the information immediately",
+      "Verify the request through a trusted separate channel",
+      "Forward the email to all colleagues"
+    ],
+    answer: 1,
+    why: "Unexpected requests should be verified before any information is shared."
+  },
+  {
+    q: "Which is a good way to protect student records?",
+    options: [
+      "Leave the records open on an unattended computer",
+      "Share them with everyone in the school",
+      "Restrict access to authorised people"
+    ],
+    answer: 2,
+    why: "Student information should only be accessible to authorised people."
+  },
+  {
+    q: "What is two-factor authentication designed to do?",
+    options: [
+      "Add another layer of account protection",
+      "Make passwords unnecessary in every situation",
+      "Allow colleagues to share one account"
+    ],
+    answer: 0,
+    why: "Two-factor authentication adds another layer of protection."
+  },
+  {
+    q: "What should a teacher do after discovering a suspected data incident?",
+    options: [
+      "Ignore it",
+      "Follow the school's reporting procedures promptly",
+      "Publish the affected records online"
+    ],
+    answer: 1,
+    why: "Follow the school's incident-reporting procedures and seek appropriate support."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const qText = document.getElementById("quizQuestion");
+const qOptions = document.getElementById("quizOptions");
+const qFeedback = document.getElementById("quizFeedback");
+const qProgress = document.getElementById("quizProgress");
+const nextBtn = document.getElementById("nextQuestion");
+const restartBtn = document.getElementById("restartQuiz");
+
+function renderQuestion() {
+  answered = false;
+  const item = questions[current];
+
+  qProgress.textContent = `Question ${current + 1} of ${questions.length}`;
+  qText.textContent = item.q;
+  qFeedback.textContent = "";
+  qOptions.innerHTML = "";
+  nextBtn.classList.add("hidden");
+  restartBtn.classList.add("hidden");
+
+  item.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-option";
+    button.textContent = option;
+    button.addEventListener("click", () => chooseAnswer(index));
+    qOptions.appendChild(button);
+  });
+}
+
+function chooseAnswer(selected) {
+  if (answered) return;
+  answered = true;
+
+  const item = questions[current];
+  qOptions.querySelectorAll("button").forEach(b => b.disabled = true);
+
+  if (selected === item.answer) {
+    score++;
+    qFeedback.textContent = "Correct! " + item.why;
+    qFeedback.style.color = "#16845f";
+  } else {
+    qFeedback.textContent = "Not quite. " + item.why;
+    qFeedback.style.color = "#a34b26";
+  }
+
+  nextBtn.textContent =
+    current === questions.length - 1 ? "View results" : "Next question";
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.addEventListener("click", () => {
+  current++;
+
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    qProgress.textContent = "Assessment completed";
+    qText.textContent = `Your score: ${score} out of ${questions.length}`;
+    qOptions.innerHTML = "";
+    qFeedback.textContent =
+      score === questions.length
+        ? "Excellent work! You answered every question correctly."
+        : "Thank you for completing the assessment. Review the lessons and try again.";
+    nextBtn.classList.add("hidden");
+    restartBtn.classList.remove("hidden");
+  }
+});
+
+restartBtn.addEventListener("click", () => {
+  current = 0;
+  score = 0;
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
 
 </body>
 </html>
+
 
 
